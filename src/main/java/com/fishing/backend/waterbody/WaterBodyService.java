@@ -2,11 +2,13 @@ package com.fishing.backend.waterbody;
 
 import com.fishing.backend.waterbody.dto.WaterBodyCard;
 import com.fishing.backend.waterbody.dto.WaterBodyMapItem;
+import com.fishing.backend.waterbody.dto.WaterBodySearchItem;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 @Service
@@ -14,8 +16,11 @@ public class WaterBodyService {
 
     private final WaterBodyRepository repository;
 
-    public WaterBodyService(WaterBodyRepository repository) {
+    private final WaterBodyCatalogRepository catalogRepository;
+
+    public WaterBodyService(WaterBodyRepository repository, WaterBodyCatalogRepository catalogRepository) {
         this.repository = repository;
+        this.catalogRepository = catalogRepository;
     }
 
     @Transactional(readOnly = true)
@@ -29,6 +34,14 @@ public class WaterBodyService {
                     waterBody.getWaterType(), lat, lon));
         }
         return result;
+    }
+
+    @Transactional(readOnly = true)
+    public List<WaterBodySearchItem> searchPublished(String query, int limit) {
+        String normalized = query.strip().toLowerCase(Locale.ROOT)
+                .replace('ё', 'е').replaceAll("(?U)\\s+", " ").strip();
+        if (normalized.isEmpty()) return List.of();
+        return catalogRepository.searchPublished(normalized, limit);
     }
 
     @Transactional(readOnly = true)
@@ -47,6 +60,15 @@ public class WaterBodyService {
                         waterBody.getHasParking(),
                         waterBody.getParkingNotes(),
                         waterBody.getRulesNotes(),
-                        waterBody.getVerifiedAt()));
+                        waterBody.getVerifiedAt(),
+                        waterBody.getAreaKm2(),
+                        waterBody.getMeanDepthM(),
+                        waterBody.getMaxDepthM(),
+                        waterBody.getAltitudeM(),
+                        waterBody.getBottom(),
+                        waterBody.getShoreline(),
+                        waterBody.getDataNote(),
+                        catalogRepository.findFish(waterBody.getId()),
+                        catalogRepository.findSources(waterBody.getId())));
     }
 }

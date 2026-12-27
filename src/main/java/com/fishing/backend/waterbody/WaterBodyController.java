@@ -2,6 +2,7 @@ package com.fishing.backend.waterbody;
 
 import com.fishing.backend.waterbody.dto.WaterBodyCard;
 import com.fishing.backend.waterbody.dto.WaterBodyMapItem;
+import com.fishing.backend.waterbody.dto.WaterBodySearchItem;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -45,6 +46,22 @@ public class WaterBodyController {
                     "bbox вне допустимых границ или min не меньше max");
         }
         return service.findPublishedInBbox(minLon, minLat, maxLon, maxLat);
+    }
+
+    @GetMapping("/search")
+    @Operation(summary = "Поиск опубликованных водоёмов по названию, району, рыбе и описанию")
+    public List<WaterBodySearchItem> search(
+            @Parameter(description = "Поисковый запрос, до 200 символов", example = "щука Кунашак")
+            @RequestParam("q") String query,
+            @Parameter(description = "Максимальное число результатов (1–100)", example = "20")
+            @RequestParam(name = "limit", defaultValue = "20") int limit) {
+        if (query.length() > 200) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "q не должен превышать 200 символов");
+        }
+        if (limit < 1 || limit > 100) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "limit должен быть от 1 до 100");
+        }
+        return service.searchPublished(query, limit);
     }
 
     @GetMapping("/{id}")

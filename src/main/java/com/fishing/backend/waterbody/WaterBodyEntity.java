@@ -36,6 +36,27 @@ public class WaterBodyEntity {
 
     private String rulesNotes;
 
+    @Column(name = "area_km2")
+    private Double areaKm2;
+
+    @Column(name = "mean_depth_m")
+    private Double meanDepthM;
+
+    @Column(name = "max_depth_m")
+    private Double maxDepthM;
+
+    @Column(name = "altitude_m")
+    private Double altitudeM;
+
+    @Column(name = "bottom")
+    private String bottom;
+
+    @Column(name = "shoreline")
+    private String shoreline;
+
+    @Column(name = "data_note")
+    private String dataNote;
+
     private Instant verifiedAt;
 
     private boolean isPublished;
@@ -51,5 +72,12 @@ public class WaterBodyEntity {
     public Boolean getHasParking() { return hasParking; }
     public String getParkingNotes() { return parkingNotes; }
     public String getRulesNotes() { return rulesNotes; }
+    public Double getAreaKm2() { return areaKm2; }
+    public Double getMeanDepthM() { return meanDepthM; }
+    public Double getMaxDepthM() { return maxDepthM; }
+    public Double getAltitudeM() { return altitudeM; }
+    public String getBottom() { return bottom; }
+    public String getShoreline() { return shoreline; }
+    public String getDataNote() { return dataNote; }
     public Instant getVerifiedAt() { return verifiedAt; }
 }

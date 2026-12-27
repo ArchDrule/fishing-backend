@@ -5,9 +5,9 @@ import com.fishing.backend.waterbody.AccessType;
 import com.fishing.backend.waterbody.WaterType;
 
 import java.time.Instant;
+import java.util.List;
 
-// Карточка водоёма. Рыба, последние уловы и погода добавятся отдельными задачами.
-// data_source не отдаём: источники данных видят только админы.
+// Публичная карточка. Внутренний data_source по-прежнему не раскрывается.
 public record WaterBodyCard(
         Long id,
         String name,
@@ -21,5 +21,14 @@ public record WaterBodyCard(
         Boolean hasParking,
         String parkingNotes,
         String rulesNotes,
-        Instant verifiedAt) {
+        Instant verifiedAt,
+        Double areaKm2,
+        Double meanDepthM,
+        Double maxDepthM,
+        Double altitudeM,
+        String bottom,
+        String shoreline,
+        String dataNote,
+        List<String> fish,
+        List<WaterBodySource> sources) {
 }
