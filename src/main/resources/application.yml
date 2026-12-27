@@ -4,6 +4,13 @@ spring:
   profiles:
     # ./mvnw spring-boot:run без параметров запускается в dev; на сервере SPRING_PROFILES_ACTIVE=prod
     default: dev
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
   datasource:
     url: ${DB_URL}
     username: ${DB_USER}

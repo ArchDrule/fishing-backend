@@ -69,6 +69,7 @@ public class WaterBodyService {
                         waterBody.getShoreline(),
                         waterBody.getDataNote(),
                         catalogRepository.findFish(waterBody.getId()),
-                        catalogRepository.findSources(waterBody.getId())));
+                        catalogRepository.findSources(waterBody.getId()),
+                        catalogRepository.findFishDetails(waterBody.getId())));
     }
 }

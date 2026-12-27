@@ -32,6 +32,16 @@ public class WaterBodyCatalogRepository {
                 """, String.class, id);
     }
 
+    public List<com.fishing.backend.waterbody.dto.WaterBodyFishItem> findFishDetails(Long id) {
+        return jdbc.query("""
+                SELECT f.id, f.name_ru, f.is_protected, wf.abundance
+                FROM water_body_fish wf JOIN fish_species f ON f.id = wf.species_id
+                WHERE wf.water_body_id = ? ORDER BY f.name_ru, f.id
+                """, (rs, row) -> new com.fishing.backend.waterbody.dto.WaterBodyFishItem(
+                rs.getLong("id"), rs.getString("name_ru"), rs.getBoolean("is_protected"),
+                rs.getString("abundance") == null ? null : Abundance.valueOf(rs.getString("abundance"))), id);
+    }
+
     public List<WaterBodySource> findSources(Long id) {
         return jdbc.query("""
                 SELECT label, url

@@ -7,7 +7,8 @@ import lombok.Setter;
 import org.hibernate.annotations.Type;
 import org.locationtech.jts.geom.Point;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Entity
@@ -16,7 +17,6 @@ import java.util.UUID;
 @Setter
 public class CatchEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(name = "user_id", nullable = false)
@@ -35,7 +35,7 @@ public class CatchEntity {
     private Double aiConfidence;
 
     @Column(name = "caught_at", nullable = false)
-    private LocalDateTime caughtAt;
+    private Instant caughtAt;
 
     @Column(columnDefinition = "geometry(Point, 4326)")
     private Point location;
@@ -44,7 +44,7 @@ public class CatchEntity {
     private Integer weightG;
 
     @Column(name = "length_cm", columnDefinition = "numeric(5,1)")
-    private Double lengthCm;
+    private BigDecimal lengthCm;
 
     private String bait;
 
@@ -60,22 +60,22 @@ public class CatchEntity {
     private String weather;
 
     @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
     @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
 
     @Column(name = "deleted_at")
-    private LocalDateTime deletedAt;
+    private Instant deletedAt;
 
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = LocalDateTime.now();
+        createdAt = Instant.now();
+        updatedAt = Instant.now();
     }
 
     @PreUpdate
     protected void onUpdate() {
-        updatedAt = LocalDateTime.now();
+        updatedAt = Instant.now();
     }
 }

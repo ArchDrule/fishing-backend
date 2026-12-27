@@ -23,4 +23,13 @@ public interface WaterBodyRepository extends JpaRepository<WaterBodyEntity, Long
                                               @Param("maxLat") double maxLat);
 
     Optional<WaterBodyEntity> findByIdAndIsPublishedTrue(Long id);
+
+    @Query(value = """
+            SELECT * FROM water_bodies
+            WHERE is_published AND ST_DWithin(CAST(location AS geography),
+                CAST(ST_SetSRID(ST_MakePoint(:lon, :lat), 4326) AS geography), 5000)
+            ORDER BY ST_Distance(CAST(location AS geography),
+                CAST(ST_SetSRID(ST_MakePoint(:lon, :lat), 4326) AS geography)), id LIMIT 1
+            """, nativeQuery = true)
+    Optional<WaterBodyEntity> findNearestPublished(@Param("lat") double lat, @Param("lon") double lon);
 }

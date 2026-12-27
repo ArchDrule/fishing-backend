@@ -40,6 +40,8 @@ class WaterBodyCatalogTest {
                 .andExpect(jsonPath("$.altitudeM").value(319))
                 .andExpect(jsonPath("$.accessType").value("UNKNOWN"))
                 .andExpect(jsonPath("$.fish", hasItem("сиг")))
+                .andExpect(jsonPath("$.fishDetails[*].nameRu", hasItem("сиг")))
+                .andExpect(jsonPath("$.fishDetails[0].speciesId").exists())
                 .andExpect(jsonPath("$.sources.length()").value(3))
                 .andExpect(jsonPath("$.sources[0].url").value("https://base.garant.ru/8701481/"))
                 .andExpect(jsonPath("$.sources[1].label").value("Тургояк (озеро) — обзор"))
@@ -76,8 +78,12 @@ class WaterBodyCatalogTest {
                 .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
         mockMvc.perform(get("/api/v1/water-bodies/search").param("q", "озеро").param("limit", "1"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1));
+        // В V3 озеро Калды содержит "30%" в описании береговой линии.
+        // strpos ищет % буквально, а не как шаблон LIKE: возвращается только Калды.
         mockMvc.perform(get("/api/v1/water-bodies/search").param("q", "%"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].name").value("Озеро Калды"));
     }
 
     @Test

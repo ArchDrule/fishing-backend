@@ -30,5 +30,6 @@ public record WaterBodyCard(
         String shoreline,
         String dataNote,
         List<String> fish,
-        List<WaterBodySource> sources) {
+        List<WaterBodySource> sources,
+        List<WaterBodyFishItem> fishDetails) {
 }

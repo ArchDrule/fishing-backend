@@ -1,45 +1,22 @@
 package com.fishing.backend.catches.dto;
 
-import jakarta.validation.constraints.NotNull;
-import java.time.LocalDateTime;
+import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.UUID;
 
-/**
- * DTO для создания нового улова.
- * Содержит только те поля, которые клиент имеет право передать.
- */
 public record CreateCatchRequest(
-        // Необязательный ID для идемпотентности (офлайн-режим)
         UUID id,
-
-        // ID водоема (может быть null, если ловил не на официальном водоеме)
-        Long waterBodyId,
-
-        // ID рыбы (может быть null, если не знает)
-        Long speciesId,
-
-        // Когда поймал. Обязательное поле.
-        @NotNull(message = "caughtAt is required")
-        LocalDateTime caughtAt,
-
-        // Вес в граммах
-        Integer weightG,
-
-        // Длина в см
-        Double lengthCm,
-
-        // Приманка
-        String bait,
-
-        // Проводка
-        String rig,
-
-        // Заметки
+        @Positive(message = "Некорректный ID водоёма.") Long waterBodyId,
+        @NotNull(message = "Выберите вид рыбы.")
+        @Positive(message = "Некорректный ID вида рыбы.") Long speciesId,
+        @NotNull(message = "Укажите время улова.") Instant caughtAt,
+        @Positive(message = "Вес должен быть положительным целым числом.") Integer weightG,
+        @DecimalMin(value = "0.1", message = "Длина должна быть не менее 0,1 см.")
+        @Digits(integer = 4, fraction = 1, message = "Длина — до 9999,9 см, один знак после запятой.") BigDecimal lengthCm,
+        @Size(max = 200, message = "Допустимо не более 200 символов.") String bait,
+        @Size(max = 200, message = "Допустимо не более 200 символов.") String rig,
         String notes,
-
-        // Видимость (по умолчанию PRIVATE, если null)
-        String visibility,
-
-        // Погода (пока строка, позже JSON)
-        String weather
+        @Pattern(regexp = "PRIVATE|PUBLIC", message = "Некорректная видимость улова.") String visibility,
+        @Size(max = 16384, message = "Слишком большой снимок погоды.") String weather
 ) {}

@@ -1,28 +1,26 @@
 package com.fishing.backend.catches.dto;
 
-import java.time.LocalDateTime;
+import java.math.BigDecimal;
+import java.time.Instant;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import java.util.UUID;
 
 public record CatchResponse(
-        // Идентификаторы
         UUID id,
         UUID userId,
         Long waterBodyId,
         Long speciesId,
-
-        // Данные улова
-        LocalDateTime caughtAt,
+        String speciesName,
+        String speciesSource,
+        @JsonFormat(shape = JsonFormat.Shape.STRING) Instant caughtAt,
         Integer weightG,
-        Double lengthCm,
+        BigDecimal lengthCm,
         String bait,
         String rig,
         String notes,
-
-        // Служебные данные
         String visibility,
         String weather,
-
-        // Когда создан и обновлен (полезно для клиента)
-        LocalDateTime createdAt,
-        LocalDateTime updatedAt
+        @JsonFormat(shape = JsonFormat.Shape.STRING) Instant createdAt,
+        @JsonFormat(shape = JsonFormat.Shape.STRING) Instant updatedAt,
+        CatchPhotoResponse photo
 ) {}
